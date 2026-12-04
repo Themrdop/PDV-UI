@@ -26,6 +26,14 @@ services:
   - "5056:80"
   environment:
   - ASPNETCORE_URLS=http://+:80
+  # Required: random value of at least 32 characters, e.g. `openssl rand -base64 48`. Keep it out of git (.env is not committed).
+  - Auth__SigningKey=${AUTH_SIGNING_KEY:?set AUTH_SIGNING_KEY}
+  # Only used to create the first administrator when the API has none.
+  - Auth__Bootstrap__Email=${AUTH_BOOTSTRAP_EMAIL:-}
+  - Auth__Bootstrap__Password=${AUTH_BOOTSTRAP_PASSWORD:-}
+  # Secrets of the service clients (client_credentials); a client without a secret stays disabled.
+  - Auth__Clients__electronicbill__Secret=${AUTH_ELECTRONICBILL_SECRET:-}
+  - Auth__Clients__mailservice__Secret=${AUTH_MAILSERVICE_SECRET:-}
   networks:
     netBackEnd:
       ipv4_address: 192.168.0.3

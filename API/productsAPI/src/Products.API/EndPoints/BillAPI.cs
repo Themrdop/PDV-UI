@@ -111,8 +111,8 @@ public class BillAPI
   {
 
     var bills = await billRepository
-    .GetAllBills(new Tuple<DateOnly, DateOnly>(DateOnly.FromDateTime(dateBegging ?? DateTime.MaxValue),
-                                               DateOnly.FromDateTime(dateEnd ?? DateTime.MinValue)), cancellationToken);
+    .GetAllBills(new Tuple<DateOnly, DateOnly>(DateOnly.FromDateTime(dateBegging ?? DateTime.MinValue),
+                                               DateOnly.FromDateTime(dateEnd ?? DateTime.MaxValue)), cancellationToken);
     logger?.LogInformation("Todos las facturas fueron consultados");
 
     return Results.Ok(bills);
@@ -194,6 +194,8 @@ var bills = await billRepository
       return this;
     }
   }
+
+  
 
   public record Line(Product product, int count);
 }

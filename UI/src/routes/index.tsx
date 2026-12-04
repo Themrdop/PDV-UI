@@ -9,18 +9,21 @@ import Combo from '../pages/Combo';
 import UserAdministration from '../pages/User';
 import Sales from '../pages/Sales';
 import BillScreen from '../pages/Bills';
+import Login from '../pages/Login';
+import RequireAuth from '../components/Auth/RequireAuth';
 
 function AppRoutes() {
   return (
       <Routes>
-        <Route path="/" element={<Dashboard />} />
-        <Route path="/product" element={<Product />} />
-        <Route path="/combo" element={<Combo />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/configuration" element={<Configuration />} />
-        <Route path="/user" element={<UserAdministration />} />
-        <Route path="/Bill" element={<BillScreen />} />
-        <Route path="/sales" element={<Sales />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/" element={<RequireAuth><Dashboard /></RequireAuth>} />
+        <Route path="/product" element={<RequireAuth><Product /></RequireAuth>} />
+        <Route path="/combo" element={<RequireAuth><Combo /></RequireAuth>} />
+        <Route path="/about" element={<RequireAuth><About /></RequireAuth>} />
+        <Route path="/configuration" element={<RequireAuth administratorOnly><Configuration /></RequireAuth>} />
+        <Route path="/user" element={<RequireAuth administratorOnly><UserAdministration /></RequireAuth>} />
+        <Route path="/Bill" element={<RequireAuth><BillScreen /></RequireAuth>} />
+        <Route path="/sales" element={<RequireAuth><Sales /></RequireAuth>} />
       </Routes>
   )
 };

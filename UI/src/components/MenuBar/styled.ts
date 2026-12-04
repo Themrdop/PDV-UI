@@ -50,6 +50,13 @@ export const MenuBarLink = styled(Link)`
   display: block;
 `;
 
+export const MenuBarAction = styled.button`
+  background: none;
+  border: 0;
+  display: block;
+  padding: 0;
+`;
+
 export const MenuBarItem = styled.span`
   color: #8899a6;
   cursor: pointer;

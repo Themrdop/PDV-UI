@@ -29,7 +29,7 @@ namespace Products.DataAccess
 
             bills = bills.Select(bill =>
             {
-                bill.date = TimeZoneInfo.ConvertTimeFromUtc(bill.date, TimeZoneInfo.FindSystemTimeZoneById("Central America Standard Time"));
+                //bill.date = TimeZoneInfo.ConvertTimeFromUtc(bill.date, TimeZoneInfo.FindSystemTimeZoneById("Central America Standard Time"));
                 return bill;
             })
                          .Where(bill => bill.date >= dates.Item1.ToDateTime(TimeOnly.MinValue) &&

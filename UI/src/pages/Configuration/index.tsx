@@ -198,19 +198,13 @@ const Commerce: React.FC = () => {
 
             try {
                 const buffer = await file.arrayBuffer();
-                const response = await fetch('https://pdvapiservice.thankfulocean-9b8c28e9.eastus.azurecontainerapps.io/SaveCertificateForCommerce', {
-                    method: 'POST',
-                    body: new Blob([buffer], { type: file.type }),
+                // Goes through the shared axios instance so the request carries the access token.
+                await api.post('/SaveCertificateForCommerce', new Blob([buffer], { type: file.type }), {
                     headers: {
-                        'Content-Type': file.type,
+                        'Content-Type': file.type || 'application/octet-stream',
                         'Content-Disposition': `attachment; filename="${file.name}"`,
                     }
                 });
-
-                if (!response.ok) {
-                    console.error('Error al actualizar el certificado del comercio');
-                    toast.error('Error al actualizar el certificado del comercio');
-                }
 
                 toast.success('Se actualizo el certificado del comercio');
             } catch (error) {
@@ -223,21 +217,21 @@ const Commerce: React.FC = () => {
     const handlelogoChange = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files) {
             const file = e.target.files[0];
-            const buffer = await file.arrayBuffer();
-            const response = await fetch('https://pdvapiservice.thankfulocean-9b8c28e9.eastus.azurecontainerapps.io/SaveLogo', {
-                method: 'POST',
-                body: new Blob([buffer], { type: file.type }),
-                headers: {
-                    'Content-Type': file.type,
-                    'Content-Disposition': `attachment; filename="${file.name}"`,
-                }
-            });
 
-            if (!response.ok) {
+            try {
+                const buffer = await file.arrayBuffer();
+                await api.post('/SaveLogo', new Blob([buffer], { type: file.type }), {
+                    headers: {
+                        'Content-Type': file.type || 'application/octet-stream',
+                        'Content-Disposition': `attachment; filename="${file.name}"`,
+                    }
+                });
+
+                toast.success('Se actualizo el logo del comercio');
+            } catch (error) {
+                console.error(error);
                 toast.error('Error al actualizar el logo del comercio');
             }
-
-            toast.success('Se actualizo el logo del comercio');
         }
     }, []);
 

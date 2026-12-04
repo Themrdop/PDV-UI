@@ -1,6 +1,8 @@
+using MongoDB.Bson;
 using MongoDB.Driver;
 using Products.Interfaces;
 using Products.Models;
+using System.Text.RegularExpressions;
 
 namespace Products.DataAccess
 {
@@ -32,6 +34,16 @@ namespace Products.DataAccess
             return user.FirstOrDefault();
         }
 
+        public async Task<User?> GetUserByEmail(string email, CancellationToken cancellationToken)
+        {
+            // Case-insensitive equality that does not depend on collation support of the server.
+            var filter = Builders<User>.Filter.Regex(u => u.Email, new BsonRegularExpression($"^{Regex.Escape(email.Trim())}$", "i"));
+
+            var users = await Users.FindAsync(filter, null, cancellationToken);
+
+            return await users.FirstOrDefaultAsync(cancellationToken);
+        }
+
         public async Task<User> SaveUser(User user, CancellationToken cancellationToken)
         {
             user.Id = Guid.NewGuid().ToString();
@@ -47,7 +59,7 @@ namespace Products.DataAccess
 
             var result = await Users.ReplaceOneAsync(filter, user);
 
-            if (result.ModifiedCount == 0)
+            if (result.MatchedCount == 0)
             {
                 await Users.InsertOneAsync(user);
             }

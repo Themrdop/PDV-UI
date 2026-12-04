@@ -38,11 +38,22 @@ export interface Stock {
 }
 
 export interface User {
-  id: number;
+  id: string;
   name: string;
-  lastname: string;
+  lastName: string;
   email: string;
-  password: string;
+  // Only used to set a password; the API never returns it.
+  password?: string;
+  role: string;
+}
+
+export const ROLE_ADMINISTRATOR = 'Administrador';
+export const ROLE_CASHIER = 'Dependiente';
+
+export interface AuthUser {
+  id: string;
+  name: string;
+  email: string;
   role: string;
 }
 

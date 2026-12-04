@@ -3,6 +3,7 @@ const fs = require('fs');
 const log = require('electron-log');
 
 const printer = require('./printer.js');
+const { authorize } = require('./authWindow.js');
 //remoteMain.initialize();
 
 const { app, BrowserWindow, protocol, ipcMain, dialog } = require('electron');
@@ -114,6 +115,15 @@ ipcMain.handle("showDialog", async () => {
 /*ipcMain.handle("print-bill", async (event, arg) => {
   await printer.print(arg);
 });*/
+
+// OAuth 2.0 sign-in: shows the API's login page and returns the URL the server redirected to (null if cancelled).
+ipcMain.handle("auth:authorize", (event, { url, redirectUri }) => {
+  return authorize({
+    parent: BrowserWindow.fromWebContents(event.sender),
+    url,
+    redirectUri,
+  });
+});
 
 function copyFileSync(src){
   let fileName = path.basename(src);
